@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кав'ярня «Празька Муза» — Меню</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Martel:wght@300;400;600&family=UnifrakturMaguntia&family=GFS+Didot:ital@1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:     #f2e8d0;
+  --paper-dk:  #e4d5b0;
+  --paper-aged:#d6c090;
+  --ink:       #1a1008;
+  --ink-faded: #3d2b10;
+  --ink-light: #6b4f28;
+  --sepia:     #8b6230;
+  --sepia-lt:  #b08040;
+  --red-ink:   #7a1a10;
+  --stain:     rgba(120,80,20,0.08);
+  --border:    #a07840;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: #c8b898;
+  font-family: 'Martel', serif;
+  font-weight: 300;
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+}
+
+/* ── PAPER SHEET ── */
+.paper {
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--paper);
+  position: relative;
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.15),
+    0 8px 24px rgba(0,0,0,0.2),
+    0 20px 60px rgba(0,0,0,0.15),
+    inset 0 0 80px rgba(160,110,40,0.08);
+}
+
+/* paper texture via SVG noise */
+.paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ink stains / age spots */
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60px 40px at 8% 12%, rgba(120,80,20,0.06) 0%, transparent 100%),
+    radial-gradient(ellipse 80px 50px at 92% 88%, rgba(120,80,20,0.05) 0%, transparent 100%),
+    radial-gradient(ellipse 40px 30px at 75% 15%, rgba(120,80,20,0.04) 0%, transparent 100%),
+    radial-gradient(ellipse 100px 60px at 15% 80%, rgba(120,80,20,0.04) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  padding: 3rem 3.5rem 4rem;
+}
+
+/* ── COVER ── */
+.cover {
+  text-align: center;
+  padding: 1rem 1rem 2.5rem;
+  border-bottom: 2px solid var(--sepia);
+  position: relative;
+}
+
+/* double border frame top */
+.frame-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 1.8rem;
+}
+.frame-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--sepia), transparent);
+}
+.frame-line.rev {
+  background: linear-gradient(to left, transparent, var(--sepia), transparent);
+}
+.frame-ornament {
+  font-size: 18px;
+  color: var(--sepia);
+  line-height: 1;
+}
+
+.cover-place {
+  font-family: 'Martel', serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--ink-light);
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+  font-weight: 300;
+}
+.cover-title {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+}
+.cover-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--sepia);
+  margin-bottom: 1.2rem;
+  font-weight: 400;
+}
+.cover-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 1rem 0;
+}
+.cover-divider::before, .cover-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--sepia-lt);
+  opacity: 0.5;
+}
+.cover-divider span {
+  font-size: 14px;
+  color: var(--sepia-lt);
+}
+.cover-motto {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+.cover-addr {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--sepia);
+  margin-top: 1rem;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* ── SECTION HEADER ── */
+.sec {
+  text-align: center;
+  margin: 2.5rem 0 1.5rem;
+  position: relative;
+}
+.sec::before {
+  content: '~ ~ ~';
+  display: block;
+  color: var(--sepia-lt);
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  margin-bottom: 0.5rem;
+}
+.sec-label {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--sepia);
+  font-weight: 400;
+}
+.sec::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--sepia-lt), transparent);
+  margin-top: 0.6rem;
+  opacity: 0.6;
+}
+
+/* ── MENU ITEM ── */
+.item {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px dashed rgba(139,98,48,0.4);
+  cursor: pointer;
+  transition: background 0.2s;
+  border-radius: 2px;
+  padding: 1rem;
+  margin-left: -1rem;
+  margin-right: -1rem;
+}
+.item:hover {
+  background: rgba(160,110,40,0.05);
+}
+.item:last-child { border-bottom: none; }
+
+.item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 3px;
+}
+.item-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--sepia-lt);
+  margin: 0 6px;
+  opacity: 0.5;
+  position: relative;
+  top: -4px;
+}
+.item-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.item-num {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--sepia);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.item-poet {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-bottom: 0.7rem;
+  font-weight: 400;
+}
+.item-desc {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-faded);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+.quote {
+  margin: 0.8rem 0;
+  padding: 10px 16px;
+  border-left: 2.5px solid var(--sepia);
+  background: rgba(139,98,48,0.05);
+}
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.75;
+  font-weight: 400;
+}
+.quote-src {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--sepia-lt);
+  margin-top: 5px;
+  text-transform: uppercase;
+  font-family: 'Martel', serif;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 0.8rem;
+}
+.tag {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  padding: 2px 8px;
+  border: 1px solid rgba(139,98,48,0.4);
+  border-radius: 1px;
+  font-weight: 400;
+}
+.bio-panel {
+  margin-top: 1rem;
+  padding: 1rem 1rem 0.8rem;
+  border-top: 1px dashed rgba(160,120,60,0.4);
+  background: rgba(160,120,50,0.06);
+  animation: slideDown 0.3s ease;
+}
+@keyframes slideDown { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+.bio-sec {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sepia);
+  border-bottom: 1px solid rgba(160,120,60,0.3);
+  padding-bottom: 3px;
+  margin-bottom: 0.6rem;
+}
+.bio-poet {
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--sepia);
+  margin-bottom: 0.5rem;
+}
+.bio-text {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--ink-faded);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+.bio-verse {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--ink);
+  border-left: 2px solid var(--sepia-lt);
+  padding: 8px 12px;
+  background: rgba(160,120,50,0.07);
+}
+.bio-src {
+  font-size: 0.68rem;
+  color: var(--sepia);
+  font-style: normal;
+  letter-spacing: 0.05em;
+}
+.bio-end {
+  text-align: center;
+  font-style: italic;
+  font-size: 0.72rem;
+  color: var(--sepia-lt);
+  margin-top: 0.8rem;
+}
+.more-hint {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--sepia-lt);
+  margin-top: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.more-hint::before { content: '↳'; font-style: normal; }
+
+/* ── SCHOOL BOX ── */
+.school {
+  border: 1px solid var(--sepia);
+  padding: 1.8rem 2rem;
+  margin: 2.5rem 0 0;
+  position: relative;
+  background: rgba(139,98,48,0.03);
+}
+.school::before {
+  content: '✦ Від власника ✦';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--paper);
+  padding: 0 12px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--sepia);
+  white-space: nowrap;
+}
+.school-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+  margin-bottom: 0.3rem;
+}
+.school-sub {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sepia-lt);
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.school-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-faded);
+  line-height: 1.75;
+  margin-bottom: 1rem;
+  text-align: justify;
+}
+.school-quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--ink);
+  text-align: center;
+  line-height: 1.6;
+}
+.school-qsrc {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--sepia-lt);
+  text-align: center;
+  margin-top: 5px;
+  text-transform: uppercase;
+}
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--sepia);
+}
+.footer-frame {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+.footer-frame::before, .footer-frame::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--sepia-lt);
+  opacity: 0.4;
+}
+.footer-frame span { font-size: 14px; color: var(--sepia-lt); }
+.footer-name {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 1.5rem;
+  color: var(--ink-faded);
+  margin-bottom: 0.4rem;
+}
+.footer-note {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+.footer-stamp {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--sepia-lt);
+  margin-top: 1rem;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* ── RED INK ACCENTS (number) ── */
+.red { color: var(--red-ink); }
+
+/* ── MODAL ── */
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20,12,4,0.75);
+  z-index: 500;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  max-width: 580px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  position: relative;
+}
+.modal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+.modal-inner { position: relative; z-index: 1; }
+.modal-head {
+  background: var(--paper-dk);
+  border-bottom: 1px solid var(--border);
+  padding: 1.2rem 1.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.modal-poet {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-top: 3px;
+}
+.modal-close {
+  background: none;
+  border: 1px solid var(--sepia-lt);
+  color: var(--sepia);
+  font-family: 'Martel', serif;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.modal-close:hover { background: var(--sepia); color: var(--paper); }
+.modal-body { padding: 1.5rem 1.8rem; }
+.modal-sec {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sepia-lt);
+  border-bottom: 1px solid rgba(139,98,48,0.3);
+  padding-bottom: 4px;
+  margin: 1.2rem 0 0.8rem;
+  font-weight: 400;
+}
+.modal-bio {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--ink-faded);
+}
+.modal-verse {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--ink);
+  background: rgba(139,98,48,0.05);
+  border-left: 2px solid var(--sepia);
+  padding: 12px 16px;
+}
+.modal-vsrc {
+  display: block;
+  font-family: 'Martel', serif;
+  font-size: 8px;
+  color: var(--sepia-lt);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 7px;
+}
+.modal-bottom {
+  text-align: center;
+  padding: 12px;
+  border-top: 1px dashed rgba(139,98,48,0.4);
+  margin-top: 1.2rem;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--sepia-lt);
+}
+
+/* ── LINE RULES ── */
+.line-rule {
+  border: none;
+  border-top: 1px solid rgba(139,98,48,0.3);
+  margin: 2rem 0;
+}
+.line-thick {
+  border-top-width: 2px;
+  border-color: rgba(139,98,48,0.5);
+}
+
+@media (max-width: 520px) {
+  .inner { padding: 2rem 1.5rem 3rem; }
+  .modal-body { padding: 1rem 1.2rem; }
+  .item-head { flex-wrap: wrap; }
+  .item-dots { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="paper">
+<div class="inner">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="frame-top">
+      <div class="frame-line"></div>
+      <div class="frame-ornament">✦</div>
+      <div class="frame-line rev"></div>
+    </div>
+
+    <div class="cover-place">Прага · Václavské náměstí · Богемія</div>
+    <div class="cover-title">Кав'ярня<br>«Празька Муза»</div>
+    <div class="cover-subtitle">Меню літературного вечора</div>
+
+    <div class="cover-divider"><span>— ✦ —</span></div>
+
+    <div class="cover-motto">
+      Де збираються поети — там і Батьківщина.<br>
+      <span style="font-size:0.85rem;color:var(--sepia);">Щовівторка з 19:00 · Вхід лише для тих, хто пише</span>
+    </div>
+    <div class="cover-addr">Засновано у 1920-х · Українська еміграція</div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="sec">
+    <div class="sec-label">Міцні напої — для залізних душ</div>
+  </div>
+
+  <div class="item" onclick="toggleBio(this,'malanuk')">
+    <div class="item-head">
+      <div class="item-name">«Стилет» — чорна кава, подвійна</div>
+      <div class="item-dots"></div>
+      <div class="item-num red">№ І</div>
+    </div>
+    <div class="item-poet">Євген Маланюк · «Імператор залізних строф»</div>
+    <div class="item-desc">Гірка. Без цукру, без поблажок. Вдаряє як рядок, що перетворив перо на зброю. Залишає присмак степу, заліза і незламності. Подається в чашці без блюдця — блюдця тут ні до чого.</div>
+    <div class="quote">
+      <div class="quote-text">«Напружений, незломно-гордий,<br>Залізних імператор строф —<br>Веду ці вірші, як когорти,<br>В обличчя творчих катастроф.»</div>
+      <span class="quote-src">— «Напис на книзі віршів», зб. «Земля й залізо», 1930</span>
+    </div>
+    <div class="tags">
+      <span class="tag">Залізо</span>
+      <span class="tag">Державність</span>
+      <span class="tag">Еміграція</span>
+      <span class="tag">Степова Еллада</span>
+    </div>
+    <div class="more-hint">натисніть, щоб дізнатись більше про автора</div>
+  </div>
+
+  <hr class="line-rule">
+
+  <!-- SECTION 2 -->
+  <div class="sec">
+    <div class="sec-label">Солодке й гірке — смак кохання</div>
+  </div>
+
+  <div class="item" onclick="toggleBio(this,'livycka')">
+    <div class="item-head">
+      <div class="item-name">«Вогонь і Попіл» — глінтвейн з чорницею</div>
+      <div class="item-dots"></div>
+      <div class="item-num red">№ ІІ</div>
+    </div>
+    <div class="item-poet">Наталя Лівицька-Холодна · «Поетка пристрасті й самотності»</div>
+    <div class="item-desc">Гарячий — але з крижаним присмаком. Червоне й чорне. Кохання, що пече і морозить одночасно. П'єш — і не можеш зупинитись. П'єш — і шкодуєш, що починав.</div>
+    <div class="quote">
+      <div class="quote-text">«П'ю трунок півночі, зіллям відьомським насичений,<br>п'ю трунок закінчення і відчаю…<br>поки уп'юсь докраю.»</div>
+      <span class="quote-src">— зб. «Вогонь і попіл», 1934</span>
+    </div>
+    <div class="tags">
+      <span class="tag">Пристрасть</span>
+      <span class="tag">Еротика</span>
+      <span class="tag">Самотність</span>
+      <span class="tag">Вогонь і попіл</span>
+    </div>
+    <div class="more-hint">натисніть, щоб дізнатись більше про автора</div>
+  </div>
+
+  <hr class="line-rule">
+
+  <!-- SECTION 3 -->
+  <div class="sec">
+    <div class="sec-label">Страви з давнини — для тих, хто пам'ятає</div>
+  </div>
+
+  <div class="item" onclick="toggleBio(this,'liaturynska')">
+    <div class="item-head">
+      <div class="item-name">«Княжа Емаль» — медовуха в срібному кубку</div>
+      <div class="item-dots"></div>
+      <div class="item-num red">№ ІІІ</div>
+    </div>
+    <div class="item-poet">Оксана Лятуринська · «Княгиня української духовності»</div>
+    <div class="item-desc">Давня. Густа. Пахне Волинню, вогнем і смолою. В ній — звір, ратище, щит і соловей. Один ковток — і ти вже не в Празі, а в Княжій добі, де ще не було ні поразки, ні вигнання.</div>
+    <div class="quote">
+      <div class="quote-text">«Важкі киреї, золоті<br>далматики та оловіри,<br>і княжі корзна, і щити,<br>ножі, списи, мечі, сокири.»</div>
+      <span class="quote-src">— «Важкі киреї, золоті», зб. «Княжа емаль»</span>
+    </div>
+    <div class="tags">
+      <span class="tag">Міф</span>
+      <span class="tag">Княжа доба</span>
+      <span class="tag">Волинь</span>
+      <span class="tag">Язичництво</span>
+    </div>
+    <div class="more-hint">натисніть, щоб дізнатись більше про автора</div>
+  </div>
+
+  <!-- SCHOOL BOX -->
+  <div class="school">
+    <div class="school-title">Празька школа поетів</div>
+    <div class="school-sub">Прага · 1920–1930-ті · Українська еміграційна поезія</div>
+    <div class="school-text">
+      Не офіційне об'єднання — а спільнота духу, болю й ностальгії. Поети, що опинились у Чехословаччині після поразки визвольних змагань 1917–1922 рр. Вони зустрічалися в кав'ярнях, читали вірші одне одному, сперечались про долю України. Їх об'єднувала туга за Батьківщиною і переконання: поет — не втікач, а амбасадор нації.
+    </div>
+    <div class="school-quote">«Як в нації вождя нема,<br>тоді вожді її — поети!»</div>
+    <span class="school-qsrc">— Євген Маланюк</span>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-frame"><span>✦</span></div>
+    <div class="footer-name">Празька Муза</div>
+    <div class="footer-note">
+      Кав'ярня не несе відповідальності за надмірне захоплення поезією.<br>
+      Адміністрація просить не плакати над меню.
+    </div>
+    <div class="footer-stamp">Навчальний проєкт · ВНУ імені Лесі Українки · 2026</div>
+  </div>
+
+</div><!-- /inner -->
+</div><!-- /paper -->
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal" onclick="closeMod(event)">
+  <div class="modal">
+    <div class="modal-inner" id="mbox"></div>
+  </div>
+</div>
+
+
+<script>
+const data = {
+  malanuk: {
+    poet: 'Євген Маланюк (1897–1968)',
+    bio: 'Народився на Херсонщині. Офіцер армії УНР. Після поразки визвольних змагань — вигнання: Польща, Чехословаччина, Німеччина, США. Навчався в Українській господарській академії в Подєбрадах. Один із центральних поетів Празької школи. За залізний пафос і державницьку непохитність отримав прізвисько «Імператор залізних строф». Писав про Україну як про вічну трагедію і вічну надію. Стилет — зброя боротьби, стилос — перо митця. Він обрав обидва. Помер у Нью-Йорку 1968 р.',
+    verse: 'Знаю — медом сонця, ой Ладо,<br>В твоїм древнім тілі — весна.<br>О моя степова Елладо,<br>Ти й тепер антично ясна.<br>А між нами простір — гураганом.<br>Хоч вдихнуть, хоч узріть тебе де б…<br>Половецьким хижацьким ханом<br>Полонив тебе синій степ.',
+    src: '«Знаю — медом сонця», Євген Маланюк'
+  },
+  livycka: {
+    poet: 'Наталя Лівицька-Холодна (1902–2005)',
+    bio: 'Народилася на Полтавщині. Після революції — в еміграції. Навчалася в Празькому університеті, де зблизилася з Маланюком та іншими поетами школи. Пізніше переїхала до Варшави, заснувала літгрупу «Танк». Її поезія — відверта, еротична, пронизана пристрастю та болем розлуки. Збірка «Вогонь і попіл» (1934) — роман у віршах про заборонене кохання. Прожила понад 100 років. Писала до останнього — папірці з віршами знаходили розкинутими по кімнаті.',
+    verse: 'То була пора неповторна,<br>Як поезія Маланюка,<br>А була вона недоговорена.<br>Наче вірші без одного рядка.',
+    src: 'Наталя Лівицька-Холодна — про Прагу 1920-х'
+  },
+  liaturynska: {
+    poet: 'Оксана Лятуринська (1902–1970)',
+    bio: 'Народилася на Волині. Через особисту трагедію виїхала до Праги 1924 р. Навчалася в інституті мистецтв. Її поезія — архаїчна, язичницька, сповнена образів Київської Русі та волинської природи. Маланюк писав: «Її поетичні емалі переливаються, пульсують і шумують вічним життям справжнього мистецтва». Після Другої світової — табори Ді-Пі в Німеччині, потім США. Померла 1970 р. з аркушем паперу в друкарській машинці.',
+    verse: 'Зуб, ратище, копито, пазур.<br>Тут муж ішов на силу вражу.<br>Сурмив тут мамут. Тут ведмідь<br>Печерний вів кошлатий слід.<br>Кружляв тут яструб в яснім небі,<br>По озеру плив чорний лебідь.',
+    src: '«Зуб, ратище, копито, пазур», зб. «Княжа емаль»'
+  }
+};
+
+function toggleBio(el, key) {
+  const existing = el.querySelector('.bio-panel');
+  if (existing) {
+    existing.remove();
+    el.querySelector('.more-hint').textContent = 'натисніть, щоб дізнатись більше про автора';
+    return;
+  }
+  const d = data[key];
+  const panel = document.createElement('div');
+  panel.className = 'bio-panel';
+  panel.innerHTML =
+    '<div class="bio-sec">Біографічна нотатка</div>' +
+    '<div class="bio-poet">' + d.poet + '</div>' +
+    '<div class="bio-text">' + d.bio + '</div>' +
+    '<div class="bio-sec" style="margin-top:1rem">Рядки, що залишились</div>' +
+    '<div class="bio-verse">' + d.verse + '<br><span class="bio-src">— ' + d.src + '</span></div>' +
+    '<div class="bio-end">✦ Поезія не знає еміграції ✦</div>';
+  el.appendChild(panel);
+  el.querySelector('.more-hint').textContent = '▲ згорнути';
+}
+</script>
+</body>
+</html>
